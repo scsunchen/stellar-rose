@@ -29,7 +29,7 @@ jobs:
             for (const [name, path] of [['home', ''], ['gallery', 'gallery.html']]) {
               await page.goto('https://scsunchen.github.io/stellar-rose/' + path + '?cb=' + Date.now(), { waitUntil: 'networkidle2', timeout: 90000 });
               await page.waitForFunction(() => !!window.roseEngine, { timeout: 40000 }).catch(() => {});
-              await new Promise(r => setTimeout(r, 26000));
+              await new Promise(r => setTimeout(r, 45000));
               const dom = await page.evaluate(() => ({
                 t: document.title,
                 h: [...document.querySelectorAll('h1')].map(x => x.textContent.trim()),
@@ -38,7 +38,7 @@ jobs:
               }));
               await page.screenshot({ path: `shots/shot_${name}.png` });
               if (path === '') {
-                await page.evaluate(() => document.querySelector('#controls .ctrl-btn[data-act=palette]').click());
+                await page.evaluate(() => document.querySelector('#palette').click());
                 await new Promise(r => setTimeout(r, 2000));
                 await page.screenshot({ path: 'shots/shot_panel.png' });
               }
