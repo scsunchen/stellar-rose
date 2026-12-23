@@ -1,53 +1,6 @@
 /* 星河玫瑰 · 产品层样式（叠在原站 rose-skin 之上，可自由改） */
 
-/* 右上：礼物馆胶囊，占住原站右上角的位置 */
-#shopEntry{
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 16px);
-  right: max(16px, env(safe-area-inset-right, 0px));
-  z-index: 26;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 40px;
-  padding: 0 16px 0 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(232, 205, 160, .42);
-  background: rgba(14, 13, 25, .42);
-  backdrop-filter: blur(12px);
-  color: #f2e6d2;
-  font-size: 13.5px;
-  letter-spacing: .04em;
-  text-decoration: none;
-  white-space: nowrap;
-}
-#shopEntry svg{
-  width: 17px; height: 17px;
-  fill: none; stroke: currentColor; stroke-width: 1.5;
-  stroke-linecap: round; stroke-linejoin: round;
-}
-#shopEntry:active{ transform: scale(.96); }
 
-/* 引擎自带的三个圆钮（调色 / 音量 / 全屏）竖排到礼物馆下方，不跟礼物馆抢位置 */
-header nav{
-  position: fixed !important;
-  top: calc(env(safe-area-inset-top, 0px) + 68px) !important;
-  right: max(16px, env(safe-area-inset-right, 0px)) !important;
-  left: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
-  z-index: 26;
-}
-header nav .circle{
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  background: rgba(14, 13, 25, .42);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(232, 205, 160, .28);
-  color: #f2e6d2;
-}
-header nav .circle svg{ width: 17px; height: 17px; }
 
 /* 左下：轻触拆信 */
 #letterOpen{
@@ -97,8 +50,6 @@ header nav .circle svg{ width: 17px; height: 17px; }
 
 /* 窄屏微调 */
 @media (max-width: 400px){
-  #shopEntry{ height: 38px; padding: 0 14px 0 11px; font-size: 13px; }
-  header nav .circle{ width: 36px; height: 36px; }
   #shareEntry{ height: 38px; padding: 0 14px; font-size: 12.5px; }
 }
 
@@ -113,7 +64,7 @@ body:has(#atelier:not([hidden])) #shareEntry{
 #quickBar{
   position: fixed;
   right: max(16px, env(safe-area-inset-right, 0px));
-  top: calc(env(safe-area-inset-top, 0px) + 68px);
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
   z-index: 26;
   display: flex;
   flex-direction: column;
