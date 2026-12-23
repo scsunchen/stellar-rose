@@ -1,0 +1,74 @@
+/* 星河玫瑰 · 产品层样式（在原站 rose-skin 之上覆盖，可自由改） */
+
+/* ── 右侧工具栏：竖排圆钮，避开底部花心按钮 ── */
+#editorDock{
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  top: calc(env(safe-area-inset-top, 0px) + 74px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  z-index: 30;
+  pointer-events: none;
+}
+#editorDock .dock-track{ pointer-events: auto; min-width: 0; clip-path: none; max-width: calc(100vw - 24px); }
+#editorDock #controls{
+  visibility: visible !important;
+  opacity: 1 !important;
+  transform: none !important;
+  pointer-events: auto !important;
+  transition: none !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+#editorDock .ctrl-btn{
+  appearance: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(232, 205, 160, .34);
+  background: rgba(14, 13, 25, .52);
+  backdrop-filter: blur(10px);
+  color: #f0e3cd;
+  font-size: 11px;
+  letter-spacing: .02em;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+#editorDock .ctrl-btn:active{ transform: scale(.96); }
+#editorDock .ctrl-btn[data-act="copy"]{
+  background: linear-gradient(180deg, rgba(232,205,160,.22), rgba(232,205,160,.09));
+  border-color: rgba(232, 205, 160, .6);
+}
+
+/* ── 右上：礼物馆入口 ── */
+#shopEntry{
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 24;
+}
+
+/* ── 左下：轻触拆信 ── */
+#letterOpen{
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left, 0px));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  z-index: 24;
+}
+
+/* 手机窄屏：dock 收到花心按钮上方 */
+@media (max-width: 480px){
+  #editorDock{ top: calc(env(safe-area-inset-top, 0px) + 70px); right: 12px; }
+  #editorDock .ctrl-btn{ width: 42px; height: 42px; font-size: 10.5px; }
+  #editorDock #controls{ gap: 7px; }
+}

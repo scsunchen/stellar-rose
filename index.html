@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>星河玫瑰 · STELLAR ROSE</title>
+  <meta name="description" content="把想说的话，变成一份可以打开的礼物。">
+  <link rel="icon" href="assets/rose-icon.9bc019f46794.svg">
+  <link rel="stylesheet" href="assets/first-fonts.ed562d801c1d.css">
+  <link rel="stylesheet" href="assets/site.63439636cb06.css">
+  <link rel="stylesheet" href="assets/rose-skin.fc9ad847fd94.css">
+  <link rel="stylesheet" href="styles/overrides.css">
+</head>
+<body class="flower opened" data-edition="rose">
+  <main>
+    <canvas id="sky" aria-label="星河中的水晶玫瑰。点击底部按钮重新生长，长按后松开绽放，拖动旋转，滚轮或双指缩放"></canvas>
+    <header>
+        <h1>星河玫瑰<small>STELLAR ROSE</small></h1>
+        <nav aria-label="展示设置">
+          <button id="palette" class="circle" aria-label="光影调色" aria-expanded="false" aria-controls="atelier" title="光影调色">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.1 10.8c0-4.3-4.5-8-9.3-8a9.2 9.2 0 0 0 0 18.4c2.5 0 3.2-1.6 2.2-3.3-1.1-1.8-.1-3.2 1.8-3.2h1.6c2.2 0 3.7-1.5 3.7-3.9Z"/>
+              <g fill="currentColor" stroke="none"><circle cx="7" cy="14" r="1.32"/><circle cx="7.8" cy="9" r="1.32"/><circle cx="12.5" cy="7" r="1.32"/><circle cx="16.9" cy="9.5" r="1.32"/></g>
+            </svg>
+          </button>
+          <button id="audio" class="circle" aria-label="开启声音" title="开启声音" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4M6 7v10M10 3v18M14 8v8M18 5v14M22 10v4"/></svg>
+          </button>
+          <button id="screen" class="circle" aria-label="全屏" title="全屏" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="expand" d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/>
+              <path class="shrink" d="M3 9H9V3M15 3V9H21M21 15H15V21M9 21V15H3"/>
+            </svg>
+          </button>
+        </nav>
+      </header>
+    <aside id="atelier" aria-labelledby="atelier-title" hidden>
+        <div class="atelier-top">
+          <h2 id="atelier-title">光影调色<small>LIGHT &amp; COLOR</small></h2>
+          <button id="atelier-close" aria-label="关闭调色台" title="关闭调色台">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg>
+          </button>
+        </div>
+        <div class="atelier-scroll">
+          <div class="looks-head">
+            <strong id="look-name" aria-live="polite">星河冰蓝</strong>
+            <button id="restore-look" hidden>我的配色</button>
+          </div>
+          <div id="looks" role="group" aria-label="色彩预设"></div>
+          <div id="tones" role="group" aria-label="玻璃配色"></div>
+          <div id="levels" role="group" aria-label="光影强度"></div>
+          <details id="environment">
+            <summary>环境设置<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+            <div id="extra-levels"></div>
+          </details>
+        </div>
+        <div class="atelier-actions">
+          <button id="defaults">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8a8 8 0 1 1-.5 7M5 3v5h5"/></svg>
+            恢复默认
+          </button>
+          <button id="save-look">保存配色</button>
+          <span id="look-message" role="status"></span>
+        </div>
+      </aside>
+    <footer>
+        <div class="hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8Q-1 12 5 16Q12 20 19 16Q25 12 19 8M8 14l3.5 3.5L8 21M12 3v8"/></svg>
+          拖动旋转<i></i>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.1"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+          <span class="wheel">滚轮缩放</span><span class="pinch">双指缩放</span>
+        </div>
+        <button id="reset" title="重置视角">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10a8.5 8.5 0 1 1 2.1 8M3.5 4.5V10H9"/></svg>
+          重置视角
+        </button>
+      </footer>
+    <button id="bloom" data-mode="idle" aria-label="重新生长" aria-description="点击重新生长，长按收拢，松开绽放">
+        <span class="jewel">
+          <svg viewBox="0 0 72 72" class="track" aria-hidden="true"><circle cx="36" cy="36" r="34" pathLength="1"/></svg>
+          <img src="assets/rose-icon.9bc019f46794.svg" draggable="false" alt="">
+        </span>
+      </button>
+    <p id="notice" role="status" hidden></p>
+
+    <a id="shopEntry" class="circle" href="./gallery.html" aria-label="礼物馆">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-8h5v8"/></svg>
+    </a>
+
+    <button type="button" id="letterOpen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3 6 9 7 9-7"/></svg>轻触拆信
+    </button>
+
+    <!-- 底部工具坞：颜色 / 音效 / 复位 / 全屏 / 复制链接 -->
+    <div id="editorDock">
+      <div class="dock-track">
+        <div id="controls" role="group" aria-label="赏花与分享">
+          <button type="button" class="ctrl-btn" data-act="palette">颜色</button>
+          <button type="button" class="ctrl-btn" data-act="audio">音效</button>
+          <button type="button" class="ctrl-btn" data-act="reset">复位</button>
+          <button type="button" class="ctrl-btn" data-act="fullscreen">全屏</button>
+          <button type="button" class="ctrl-btn" data-act="copy">分享</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
