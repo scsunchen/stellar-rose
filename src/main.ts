@@ -53,6 +53,23 @@ function wireEntry(): void {
     sound.setAttribute('aria-label', on ? '关闭声音' : '开启声音')
   })
 
+  const full = document.querySelector<HTMLButtonElement>('#fullEntry')
+  const syncFull = () => {
+    const on = !!document.fullscreenElement
+    full?.setAttribute('aria-pressed', String(on))
+    full?.setAttribute('aria-label', on ? '退出全屏' : '全屏')
+  }
+  full?.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen()
+      else await document.documentElement.requestFullscreen()
+    } catch {
+      // 部分环境（如被嵌在 iframe 里）不允许全屏，静默降级
+    }
+    syncFull()
+  })
+  document.addEventListener('fullscreenchange', syncFull)
+
   const share = document.querySelector<HTMLButtonElement>('#shareEntry')
   share?.addEventListener('click', async () => {
     const label = share.textContent?.trim() || '分享'

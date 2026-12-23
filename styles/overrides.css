@@ -94,3 +94,8 @@ body:has(#atelier:not([hidden])) #shareEntry{
   stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
 }
 #quickBar svg g{ fill: currentColor; }
+
+/* 全屏按钮：图标随状态切换 */
+#fullEntry .shrink{ display: none; }
+#fullEntry[aria-pressed="true"] .expand{ display: none; }
+#fullEntry[aria-pressed="true"] .shrink{ display: block; }
