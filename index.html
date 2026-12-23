@@ -4,14 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>星河玫瑰 · STELLAR ROSE</title>
+  <meta name="theme-color" content="#0B1026">
+  <meta name="referrer" content="no-referrer">
   <meta name="description" content="把想说的话，变成一份可以打开的礼物。">
   <link rel="icon" href="assets/rose-icon.9bc019f46794.svg">
   <link rel="stylesheet" href="assets/first-fonts.ed562d801c1d.css">
   <link rel="stylesheet" href="assets/site.63439636cb06.css">
+  <link rel="stylesheet" href="assets/studio.f4e80619d57a.css">
+  <link rel="stylesheet" href="assets/flower-form.ca48b7f9d74e.css">
   <link rel="stylesheet" href="assets/rose-skin.fc9ad847fd94.css">
   <link rel="stylesheet" href="styles/overrides.css">
 </head>
-<body class="flower opened" data-edition="rose">
+<body class="flower editor opened pending" data-edition="rose">
   <main>
     <canvas id="sky" aria-label="星河中的水晶玫瑰。点击底部按钮重新生长，长按后松开绽放，拖动旋转，滚轮或双指缩放"></canvas>
     <header>
@@ -83,26 +87,17 @@
       </button>
     <p id="notice" role="status" hidden></p>
 
-    <a id="shopEntry" class="circle" href="./gallery.html" aria-label="礼物馆">
+    <a id="shopEntry" href="./gallery.html">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5 12 4l8 5.5V20a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9.5 21v-8h5v8"/></svg>
+      礼物馆
     </a>
 
     <button type="button" id="letterOpen">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.7"/><path d="m3 6 9 7 9-7"/></svg>轻触拆信
     </button>
 
-    <!-- 底部工具坞：颜色 / 音效 / 复位 / 全屏 / 复制链接 -->
-    <div id="editorDock">
-      <div class="dock-track">
-        <div id="controls" role="group" aria-label="赏花与分享">
-          <button type="button" class="ctrl-btn" data-act="palette">颜色</button>
-          <button type="button" class="ctrl-btn" data-act="audio">音效</button>
-          <button type="button" class="ctrl-btn" data-act="reset">复位</button>
-          <button type="button" class="ctrl-btn" data-act="fullscreen">全屏</button>
-          <button type="button" class="ctrl-btn" data-act="copy">分享</button>
-        </div>
-      </div>
-    </div>
+    <button type="button" id="shareEntry">分享</button>
+
   </main>
   <script type="module" src="/src/main.ts"></script>
 </body>

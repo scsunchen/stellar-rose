@@ -28,53 +28,36 @@ function boot(): void {
   const engine = (window as any).$36({ viewer: false }) as Engine | undefined
   ;(window as any).roseEngine = engine
 
-  // 3) 首次进入自动起花：等价于用户轻触一次花心按钮（引擎内部据此进入 growing）
-  autoBloom()
-
-  // 4) 外围产品逻辑（这里放你自己的东西：埋点、分享、换肤、登录……）
-  wireDock()
-  wireCopyLink()
+  // 3) 外围产品逻辑（这里放你自己的东西：埋点、分享、换肤、登录……）
+  //    注意：不要在这里触发 #bloom 的轻触。原站进入即是「花苞已长好」的成品态，
+  //    轻触花心 = 重新生长，会把初始花苞清空，首屏就只剩水面。
+  wireEntry()
 }
 
-/** 首发自动起花（一次 120ms 的轻触） */
-function autoBloom(): void {
-  const bloom = document.querySelector<HTMLButtonElement>('#bloom')
-  if (!bloom) return
-  const opt = { bubbles: true, pointerId: 1, button: 0, isPrimary: true, pointerType: 'touch' } as PointerEventInit
-  bloom.dispatchEvent(new PointerEvent('pointerdown', opt))
-  window.setTimeout(() => bloom.dispatchEvent(new PointerEvent('pointerup', opt)), 120)
-}
-
-/** 工具栏接线：把自定义按钮代理到引擎自己的控件，避免重复实现 */
-function wireDock(): void {
-  const map: Record<string, string> = {
-    palette: '#palette',
-    audio: '#audio',
-    reset: '#reset',
-    fullscreen: '#screen',
-  }
-  document.querySelectorAll<HTMLButtonElement>('#controls .ctrl-btn').forEach((btn) => {
-    const act = btn.dataset.act || ''
-    if (act === 'copy') return
-    const sel = map[act]
-    if (!sel) return
-    btn.addEventListener('click', () => document.querySelector<HTMLElement>(sel)?.click())
-  })
-}
-
-/** 底部「复制链接」：把当前配色带进 URL，方便分享 */
-function wireCopyLink(): void {
-  const btn = document.querySelector<HTMLButtonElement>('#controls .ctrl-btn[data-act="copy"]')
-  if (!btn) return
-  btn.addEventListener('click', async () => {
-    const label = btn.textContent?.trim() || ''
+ /**
+ * 入口按钮：礼物馆 / 轻触拆信 / 分享
+ * 调色台沿用引擎自带的 #palette，这里只把礼物馆与拆信接上。
+ */
+function wireEntry(): void {
+  const share = document.querySelector<HTMLButtonElement>('#shareEntry')
+  share?.addEventListener('click', async () => {
+    const label = share.textContent?.trim() || '分享'
     try {
       await navigator.clipboard.writeText(location.href)
-      btn.textContent = '已复制'
+      share.textContent = '链接已复制'
     } catch {
-      btn.textContent = '复制失败'
+      share.textContent = '复制失败'
     }
-    setTimeout(() => { btn.textContent = label }, 1600)
+    setTimeout(() => { share.textContent = label }, 1800)
+  })
+
+  const letter = document.querySelector<HTMLButtonElement>('#letterOpen')
+  letter?.addEventListener('click', () => {
+    const notice = document.querySelector<HTMLParagraphElement>('#notice')
+    if (!notice) return
+    notice.hidden = false
+    notice.textContent = '写一封短信，收礼的人拆开花苞就能看到 —— 这一步留给你自己接。'
+    setTimeout(() => { notice.hidden = true }, 3600)
   })
 }
 
