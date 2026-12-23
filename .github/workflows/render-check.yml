@@ -38,9 +38,23 @@ jobs:
               }));
               await page.screenshot({ path: `shots/shot_${name}.png` });
               if (path === '') {
-                await page.evaluate(() => document.querySelector('#palette').click());
+                await page.click('#toneEntry');
                 await new Promise(r => setTimeout(r, 2000));
                 await page.screenshot({ path: 'shots/shot_panel.png' });
+                const switched = await page.evaluate(() => {
+                  const buttons = document.querySelectorAll('#looks button');
+                  buttons[4]?.click();
+                  return document.querySelector('#look-name')?.textContent.trim();
+                });
+                await new Promise(r => setTimeout(r, 1200));
+                await page.click('#atelier-close');
+                await page.click('#fullEntry');
+                await new Promise(r => setTimeout(r, 600));
+                const fullscreen = await page.evaluate(() => !!document.fullscreenElement);
+                if (fullscreen) await page.evaluate(() => document.exitFullscreen());
+                if (switched !== '绯红之心') errs.push('配色切换失败：' + switched);
+                if (!fullscreen) errs.push('全屏按钮未进入全屏');
+                console.log('INTERACTION ' + JSON.stringify({ switched, fullscreen }));
               }
               console.log('PAGE ' + name + ' errors=' + JSON.stringify(errs.slice(0, 4)) + ' dom=' + JSON.stringify(dom));
               errs.length = 0;

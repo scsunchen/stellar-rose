@@ -1,0 +1,301 @@
+{
+  "original": "vendor/rose-stage.js",
+  "originalSha256": "cdaf94ee3ba80e0b1301aad91d94c1b0b7d173db2b0b970174aaad5d3696482c",
+  "rebuilt": "vendor/rose-stage.rebuilt.js",
+  "note": "按原 AST 顺序重建；GLSL 从 kernel/shaders 注入；原始 vendor 永久保留作回退。",
+  "shaders": [
+    {
+      "symbol": "Nc",
+      "file": "kernel/shaders/petal.vert.glsl",
+      "bytes": 1717
+    },
+    {
+      "symbol": "Rv",
+      "file": "kernel/shaders/petal.frag.glsl",
+      "bytes": 10104
+    },
+    {
+      "symbol": "Uv",
+      "file": "kernel/shaders/water.vert.glsl",
+      "bytes": 484
+    },
+    {
+      "symbol": "Dc",
+      "file": "kernel/shaders/water-common.frag.glsl",
+      "bytes": 672
+    },
+    {
+      "symbol": "Bv",
+      "file": "kernel/shaders/crystal-shadow.frag.glsl",
+      "bytes": 236
+    },
+    {
+      "symbol": "Hv",
+      "file": "kernel/shaders/stem.frag.glsl",
+      "bytes": 4013
+    },
+    {
+      "symbol": "co",
+      "file": "kernel/shaders/galaxy-common.glsl",
+      "bytes": 853
+    },
+    {
+      "symbol": "Yv",
+      "file": "kernel/shaders/galaxy-sprite.frag.glsl",
+      "bytes": 642
+    },
+    {
+      "symbol": "Zv",
+      "file": "kernel/shaders/mist.vert.glsl",
+      "bytes": 826
+    },
+    {
+      "symbol": "Jv",
+      "file": "kernel/shaders/mist.frag.glsl",
+      "bytes": 1271
+    },
+    {
+      "symbol": "Qv",
+      "file": "kernel/shaders/particle.vert.glsl",
+      "bytes": 3853
+    },
+    {
+      "symbol": "i0",
+      "file": "kernel/shaders/sparkle.frag.glsl",
+      "bytes": 287
+    },
+    {
+      "symbol": "a0",
+      "file": "kernel/shaders/lens.vert.glsl",
+      "bytes": 1343
+    },
+    {
+      "symbol": "n0",
+      "file": "kernel/shaders/lens.frag.glsl",
+      "bytes": 353
+    },
+    {
+      "symbol": "l0",
+      "file": "kernel/shaders/composite-background.frag.glsl",
+      "bytes": 2761
+    },
+    {
+      "symbol": "c0",
+      "file": "kernel/shaders/composite-final.frag.glsl",
+      "bytes": 1929
+    },
+    {
+      "symbol": "h0",
+      "file": "kernel/shaders/fullscreen.vert.glsl",
+      "bytes": 92
+    }
+  ],
+  "modules": [
+    {
+      "file": "00-three.js",
+      "title": "Three.js 与第三方运行库（保持原样）",
+      "nodes": [
+        0,
+        257
+      ]
+    },
+    {
+      "file": "01-renderer.js",
+      "title": "WebGL 渲染器（Av）",
+      "units": [
+        {
+          "node": 258,
+          "only": [
+            "Av"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "02-petal.js",
+      "title": "花瓣几何、20 片装配、矿脉纹与几何合并",
+      "units": [
+        {
+          "node": 258,
+          "skip": [
+            "Av"
+          ]
+        },
+        {
+          "nodes": [
+            259,
+            264
+          ]
+        }
+      ]
+    },
+    {
+      "file": "03-water.js",
+      "title": "水面、倒影与水晶底座",
+      "units": [
+        {
+          "nodes": [
+            265,
+            269
+          ]
+        }
+      ]
+    },
+    {
+      "file": "04-stem.js",
+      "title": "花茎、叶片、萼片与花心光晕",
+      "units": [
+        {
+          "nodes": [
+            270,
+            275
+          ]
+        }
+      ]
+    },
+    {
+      "file": "05-galaxy.js",
+      "title": "程序化星河与星尘",
+      "units": [
+        {
+          "nodes": [
+            276,
+            277
+          ]
+        }
+      ]
+    },
+    {
+      "file": "06-mist.js",
+      "title": "薄雾与体积流光",
+      "units": [
+        {
+          "nodes": [
+            278,
+            279
+          ]
+        }
+      ]
+    },
+    {
+      "file": "07-particles.js",
+      "title": "生长粒子与花瓣流光",
+      "units": [
+        {
+          "nodes": [
+            280,
+            281
+          ]
+        }
+      ]
+    },
+    {
+      "file": "08-glints.js",
+      "title": "闪光颗粒与镜头光斑",
+      "units": [
+        {
+          "nodes": [
+            282,
+            285
+          ]
+        }
+      ]
+    },
+    {
+      "file": "09-animation.js",
+      "title": "生长曲线、开放状态与镜头轨道",
+      "units": [
+        {
+          "nodes": [
+            286,
+            292
+          ]
+        }
+      ]
+    },
+    {
+      "file": "10-compositor.js",
+      "title": "多通道合成、折射背板、bloom 与曝光",
+      "units": [
+        {
+          "nodes": [
+            293,
+            294
+          ]
+        }
+      ]
+    },
+    {
+      "file": "11-frame-api.js",
+      "title": "帧循环、截图与场景句柄",
+      "units": [
+        {
+          "nodes": [
+            295,
+            296
+          ]
+        }
+      ]
+    },
+    {
+      "file": "12-color-picker.js",
+      "title": "色相 / 饱和度 / 明度拾色器",
+      "units": [
+        {
+          "nodes": [
+            297,
+            299
+          ]
+        }
+      ]
+    },
+    {
+      "file": "13-palette.js",
+      "title": "八套配色、参数映射与本地持久化",
+      "units": [
+        {
+          "nodes": [
+            300,
+            308
+          ]
+        }
+      ]
+    },
+    {
+      "file": "14-atelier.js",
+      "title": "光影调色台 UI",
+      "units": [
+        {
+          "nodes": [
+            309,
+            309
+          ]
+        }
+      ]
+    },
+    {
+      "file": "15-interaction.js",
+      "title": "手势、绽放状态机、声音与全屏",
+      "units": [
+        {
+          "nodes": [
+            310,
+            326
+          ]
+        }
+      ]
+    },
+    {
+      "file": "16-public-api.js",
+      "title": "window.$36 公共入口",
+      "units": [
+        {
+          "nodes": [
+            327,
+            327
+          ]
+        }
+      ]
+    }
+  ]
+}

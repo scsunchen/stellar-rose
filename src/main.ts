@@ -1,13 +1,14 @@
 /**
  * 星河玫瑰 · 入口
  * ------------------------------------------------------------
- * 渲染内核：vendor/rose-stage.js（原站 Three.js 引擎单元，压缩产物）
+ * 渲染内核：由 kernel/src + kernel/shaders 重建（vendor/rose-stage.rebuilt.js）。
  * 它把自身注册到 window.__mcUnits['rose-stage']，执行后暴露 window.$36(cfg) 创建舞台。
  *
- * 想改「渲染算法」→ 需要替换这个 vendor 文件（自研版见 ../rose2/proj）。
+ * 想改「渲染算法」→ 改 kernel/src 与 kernel/shaders，再执行 npm run kernel:build。
  * 想改「产品层」→ 改 index.html / styles/ / 本文件即可。
+ * 原始压缩包 vendor/rose-stage.js 保留作回退，不参与默认构建。
  */
-import '../vendor/rose-stage.js'
+import '../vendor/rose-stage.rebuilt.js'
 
 type Engine = {
   scene: unknown

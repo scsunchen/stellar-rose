@@ -1,0 +1,10 @@
+{
+  "builtAt": "2026-12-23T17:04:08.480Z",
+  "originalSha256": "cdaf94ee3ba80e0b1301aad91d94c1b0b7d173db2b0b970174aaad5d3696482c",
+  "rebuiltSha256": "c8e97d31bd194b376f36c7fa463605d373709e2e263028577f6b70dd0d8cc80f",
+  "bytes": 685270,
+  "modules": 17,
+  "shaders": 17,
+  "syntax": "ok",
+  "publicApi": "window.$36"
+}

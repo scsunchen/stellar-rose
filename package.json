@@ -4,11 +4,16 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 127.0.0.1 --port 5173",
-    "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "dev": "npm run kernel:build && vite --host 127.0.0.1 --port 5173",
+    "build": "npm run kernel:build && npm run kernel:check && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "kernel:build": "node scripts/build-kernel.mjs",
+    "kernel:check": "node scripts/verify-kernel.mjs",
+    "kernel:extract": "node scripts/decompile-kernel.mjs"
   },
   "devDependencies": {
+    "acorn": "^8.19.2",
+    "prettier": "^3.10.3",
     "vite": "^6.0.0"
   }
 }

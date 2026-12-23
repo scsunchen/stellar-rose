@@ -1,0 +1,38 @@
+uniform float time,light,peak,charge;
+uniform vec2 resolution,heart;
+uniform vec3 parallax;
+uniform bool capture;
+attribute vec3 lens;
+varying vec3 tint;
+varying vec2 axis;
+varying float softness;
+void main(){
+  gl_Position=vec4(2.,2.,2.,1.);
+  gl_PointSize=1.;
+  if(capture)return;
+  float a=position.z,seed=lens.x,speed=lens.y;
+  float b=seed*6.283185;
+  float c=fract(position.y+time*(.021+.019*speed+.012*a));
+  float d=resolution.x/resolution.y;
+  float e=.34+.66*a;
+  vec2 uv=vec2(position.x,.09+.82*c);
+  uv.x+=e*(.077*sin(6.2*c+b)+.024*sin(.37*time+b*3.));
+  uv.y+=.017*cos(.31*time+b);
+  uv+=e*vec2(-.064*parallax.x,.062*parallax.y);
+  uv+=(uv-.5)*(.12*e*parallax.z);
+  float f=smoothstep(.06,.22,c)*(1.-smoothstep(.79,.94,c));
+  f*=smoothstep(.14,.23,min(uv.y,1.-uv.y));
+  float g=smoothstep(.16,.29,abs(uv.x-.5));
+  float h=length((uv-heart)*vec2(d,1.));
+  float i=min(.19,.31*d)*(1.+.72*max(parallax.z,0.));
+  g*=smoothstep(i,i+.085*min(1.,d),h);
+  float j=f*g*(.62+.38*sin(.61*time+b*5.));
+  if(j<.002)return;
+  axis=normalize((uv-.5)*vec2(d,1.));
+  softness=a;
+  gl_Position=vec4(uv*2.-1.,0.,1.);
+  gl_PointSize=(.023+.092*a*a)*min(resolution.x,resolution.y)*(1.+.09*parallax.z);
+  vec3 k=mix(vec3(.18,.48,1.),vec3(.4,.86,1.),lens.z);
+  tint=lens.z>.86?vec3(1.,.66,.39):k;
+  tint*=j*(.31-.14*a)*light*(1.+.17*peak+.08*charge);
+}
