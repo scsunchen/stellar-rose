@@ -39,6 +39,20 @@ function boot(): void {
  * 调色台沿用引擎自带的 #palette，这里只把礼物馆与拆信接上。
  */
 function wireEntry(): void {
+  // 常驻「调色 / 音效」按钮：引擎自带的 header nav 被皮肤隐藏，这里用独立按钮转发点击
+  const tone = document.querySelector<HTMLButtonElement>('#toneEntry')
+  tone?.addEventListener('click', () => {
+    document.querySelector<HTMLElement>('#palette')?.click()
+  })
+
+  const sound = document.querySelector<HTMLButtonElement>('#soundEntry')
+  sound?.addEventListener('click', () => {
+    document.querySelector<HTMLElement>('#audio')?.click()
+    const on = sound.getAttribute('aria-pressed') !== 'true'
+    sound.setAttribute('aria-pressed', String(on))
+    sound.setAttribute('aria-label', on ? '关闭声音' : '开启声音')
+  })
+
   const share = document.querySelector<HTMLButtonElement>('#shareEntry')
   share?.addEventListener('click', async () => {
     const label = share.textContent?.trim() || '分享'
